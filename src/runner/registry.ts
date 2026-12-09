@@ -51,8 +51,8 @@ export const I129_CONFIG: FormConfig = {
   hostPath: "/forms/petition-for-a-nonimmigrant-worker/",
   label: "ParaLeagle I-129",
   pages: I129_PAGES,
-  // The six cap-exempt H-1B change-of-status types. All six share ONE backend
-  // map via `definitions_from` aliases, exactly like the seven I-539 groups.
+  // Every H-1B type the backend has an online I-129 map for: the six
+  // change-of-status types share one map, the rest add per-type overrides.
   caseTypes: [
     "H-1B-COS-F1",
     "H-1B-COS-F2",
@@ -60,6 +60,13 @@ export const I129_CONFIG: FormConfig = {
     "H-1B-COS-H4",
     "H-1B-COS-L2",
     "H-1B-COS-L1",
+    "H-1B-TRANSFER",
+    "H-1B-EXTENSION",
+    "H-1B-AMENDMENT",
+    "H-1B-EXTENSION-AMENDMENT",
+    "H-1B-CONCURRENT",
+    "H-1B-CAP",
+    "H-1B-CONSULAR",
   ],
 };
 

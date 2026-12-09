@@ -218,6 +218,31 @@ describe("I-129 routing", () => {
     }
   });
 
+  it("picks the I-129 for the H-1B types created in the new portal", () => {
+    for (const code of [
+      "H-1B-TRANSFER",
+      "H-1B-EXTENSION",
+      "H-1B-AMENDMENT",
+      "H-1B-EXTENSION-AMENDMENT",
+      "H-1B-CONCURRENT",
+      "H-1B-CAP",
+      "H-1B-CONSULAR",
+    ]) {
+      expect(formTypeForCaseType(code)).toBe("I-129");
+    }
+  });
+
+  it("covers every H-1B type the backend has an online I-129 map for", () => {
+    if (!existsSync(BACKEND_MAP)) return;
+    const bundle = JSON.parse(readFileSync(BACKEND_MAP, "utf-8"));
+    const backend = Object.keys(bundle).filter(
+      (code) =>
+        bundle[code]?.definitions?.["I-129"] || bundle[code]?.overrides?.["I-129"],
+    );
+    expect(backend.length).toBeGreaterThan(0);
+    for (const code of backend) expect(I129_CONFIG.caseTypes).toContain(code);
+  });
+
   it("resolves each nested sub-page to itself, not to its parent", () => {
     // Five of the 29 slugs are extensions of another ("…/beneficiary-information"
     // and "…/beneficiary-information/beneficiary-information-2"). pageForUrl sorts
