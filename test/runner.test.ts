@@ -8,6 +8,7 @@ import {
   configForFormType,
   formTypeForCaseType,
   FORM_CONFIGS,
+  I539_CONFIG,
 } from "../src/runner/registry";
 import { findNextButton, isForbiddenAdvanceControl, onLoginPage } from "../src/runner/fill-chain";
 import { I130_PAGES } from "../src/i130/form-descriptor";
@@ -94,6 +95,7 @@ describe("form config registry", () => {
       ["IR-1", ["I-130", "I-765", "I-485", "I-131"]],
       ["IR-2", ["I-130", "I-765", "I-485", "I-131"]],
       ["IR-5", ["I-130", "I-765", "I-485", "I-131"]],
+      ...I539_CONFIG.caseTypes!.map((code): [string, string[]] => [code, ["I-539", "I-907"]]),
     ]);
     const claims = new Map<string, string[]>();
     for (const config of FORM_CONFIGS) {
@@ -107,7 +109,9 @@ describe("form config registry", () => {
       }
     }
     // And the pair's precedence is pinned: first match must stay the petition.
-    for (const code of ALLOWED.keys()) expect(formTypeForCaseType(code)).toBe("I-130");
+    for (const code of ALLOWED.keys()) {
+      expect(formTypeForCaseType(code)).toBe(code.startsWith("I-539") ? "I-539" : "I-130");
+    }
   });
 
   it("keeps every config's host path distinct (no ambiguous routing)", () => {

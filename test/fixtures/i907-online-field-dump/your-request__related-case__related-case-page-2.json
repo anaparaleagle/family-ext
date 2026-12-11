@@ -1,0 +1,79 @@
+{
+ "page": "your-request/related-case/related-case-page-2",
+ "url": "https://my.uscis.gov/forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-2",
+ "fields": [
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.country",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.addressLineOne",
+   "type": "text",
+   "label": "Address line 1",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.addressLineTwo",
+   "type": "text",
+   "label": "Address line 2",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.city",
+   "type": "text",
+   "label": "City or town",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.state",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "yourRequest.relatedCase2.addressOfPetitionerCompanyNamedInRelatedCase.zipCode",
+   "type": "text",
+   "label": "ZIP code",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  }
+ ],
+ "nav": [
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/reason-for-request",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer-and-interpreter-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-name",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-contact-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/other-information",
+  "Related case page 1 -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-1",
+  "Related case page 2 -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-2",
+  " -> /forms/request-for-premium-processing-service/<draftId>/additional-information/additional-information/additional-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/review-and-submit/review-your-request"
+ ],
+ "text": "Skip to main content\n An official website of the United States government Here\u2019s how you know \nMy Account \nResources\nSign Out\nI-907, Request for Premium Processing Service\nGetting Started\nAbout You\nYour Request\nRelated case\n\nRelated case page 1\n\nRelated case page 2\n\nAdditional Information\nReview and Submit\nYou must complete all fields with an asterisk (*) to submit this form.\nWhat is the address of the petitioner, applicant, company, or organization named in the related case?\nCountry\n\nAddress line 1\n\nStreet number and name\n\nAddress line 2\n\nApartment, suite, unit, or floor\n\nCity or town\n\nState\n\nZIP code\n\nProvide a 5 or 9-digit ZIP code.\n\nBack\nNext\nReturn to top\nTopics \nCitizenship \nSchedule an Appointment\nFind an Authorized Doctor \nFind Study Resources \nContact USCIS\n\nUSCIS.gov\n\nAn official website of the U.S. Department of Homeland Security\n\nAbout USCIS\nAccessibility\nBudget and Performance\nDHS Components\nFOIA Requests\nNo FEAR Act Data\nPrivacy and Legal Disclaimers\nSite Map\nOffice of the Inspector General\nThe White House\nUSA.gov"
+}

@@ -1,0 +1,34 @@
+{
+ "page": "getting-started/reason-for-request",
+ "url": "https://my.uscis.gov/forms/request-for-premium-processing-service/<draftId>/getting-started/reason-for-request",
+ "fields": [
+  {
+   "name": "gettingStarted.reasonForRequest.reasonForRequest",
+   "type": "radio",
+   "label": "I am the attorney or accredited representative for the applicant who is filing or has filed an application eligible for Premium Processing Service.",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": [
+    {
+     "value": "Attorney Of Applicant",
+     "label": "I am the attorney or accredited representative for the applicant who is filing or has filed an application eligible for Premium Processing Service."
+    }
+   ]
+  }
+ ],
+ "nav": [
+  "Reason for request -> /forms/request-for-premium-processing-service/<draftId>/getting-started/reason-for-request",
+  "Preparer and interpreter information -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer-and-interpreter-information",
+  "Preparer information -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-name",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-contact-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/about-you/other-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-1",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-2",
+  " -> /forms/request-for-premium-processing-service/<draftId>/additional-information/additional-information/additional-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/review-and-submit/review-your-request"
+ ],
+ "text": "Skip to main content\n An official website of the United States government Here\u2019s how you know \nMy Account \nResources\nSign Out\nI-907, Request for Premium Processing Service\nGetting Started\n\nReason for request\n\nPreparer and interpreter information\n\nPreparer information\n\nAbout You\nYour Request\nAdditional Information\nReview and Submit\nYou must complete all fields with an asterisk (*) to submit this form.\nWhich statement applies to your request for Premium Processing Service?\u00a0*\nWhich statement applies to your request for Premium Processing Service?\nI am the attorney or accredited representative for the applicant who is filing or has filed an application eligible for Premium Processing Service.\n\nBack\nNext\nReturn to top\nTopics \nCitizenship \nSchedule an Appointment\nFind an Authorized Doctor \nFind Study Resources \nContact USCIS\n\nUSCIS.gov\n\nAn official website of the U.S. Department of Homeland Security\n\nAbout USCIS\nAccessibility\nBudget and Performance\nDHS Components\nFOIA Requests\nNo FEAR Act Data\nPrivacy and Legal Disclaimers\nSite Map\nOffice of the Inspector General\nThe White House\nUSA.gov"
+}

@@ -1,0 +1,69 @@
+{
+ "page": "about-you/other-information",
+ "url": "https://my.uscis.gov/forms/request-for-premium-processing-service/<draftId>/about-you/other-information",
+ "fields": [
+  {
+   "name": "formikFactoryUIMeta.applicant.otherInformation.alienNumber.none",
+   "type": "checkbox",
+   "label": "I do not have or know my A-Number.",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": [
+    {
+     "value": "false",
+     "label": "I do not have or know my A-Number."
+    }
+   ]
+  },
+  {
+   "name": "applicant.otherInformation.alienNumber.number",
+   "type": "text",
+   "label": "What is your A-Number? Enter with the first numeric character of your A-Number.",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "formikFactoryUIMeta.applicant.otherInformation.uscisNumber.none",
+   "type": "checkbox",
+   "label": "I do not have or know my USCIS Online Account Number.",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": [
+    {
+     "value": "false",
+     "label": "I do not have or know my USCIS Online Account Number."
+    }
+   ]
+  },
+  {
+   "name": "applicant.otherInformation.uscisNumber.number",
+   "type": "text",
+   "label": "What is your USCIS Online Account Number?",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  }
+ ],
+ "nav": [
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/reason-for-request",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer-and-interpreter-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer",
+  "Your name -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-name",
+  "Your contact information -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-contact-information",
+  "Other information -> /forms/request-for-premium-processing-service/<draftId>/about-you/other-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-1",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-2",
+  " -> /forms/request-for-premium-processing-service/<draftId>/additional-information/additional-information/additional-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/review-and-submit/review-your-request"
+ ],
+ "text": "Skip to main content\n An official website of the United States government Here\u2019s how you know \nMy Account \nResources\nSign Out\nI-907, Request for Premium Processing Service\nGetting Started\nAbout You\n\nYour name\n\nYour contact information\n\nOther information\n\nYour Request\nAdditional Information\nReview and Submit\nYou must complete all fields with an asterisk (*) to submit this form.\nWhat is your A-Number?\n\nI do not have or know my A-Number.\n\n\u200b\nA-\n\nProvide a 7, 8, or 9-digit number. If the A-Number is fewer than 9 digits, the system will automatically add zero(s) after the \"A\" and before the first digit so there is a total of 9 digits, for example: A-001234567.\n\nWhat is your USCIS Online Account Number?\n\nYou will only have an Online Account Number, or OAN, if you previously filed a form that has a receipt number that begins with IOE. If you filed the form online, you can find your OAN in your account profile. If you mailed us the form, you can find your OAN at the top of the Account Access Notice we sent you.\n\nIf you do not have a receipt number that begins with IOE, you do not have an OAN.\n\n(The OAN is not the same as an A-Number)\n\nI do not have or know my USCIS Online Account Number.\n\nProvide a 12-digit Online Account Number.\n\nBack\nNext\nReturn to top\nTopics \nCitizenship \nSchedule an Appointment\nFind an Authorized Doctor \nFind Study Resources \nContact USCIS\n\nUSCIS.gov\n\nAn official website of the U.S. Department of Homeland Security\n\nAbout USCIS\nAccessibility\nBudget and Performance\nDHS Components\nFOIA Requests\nNo FEAR Act Data\nPrivacy and Legal Disclaimers\nSite Map\nOffice of the Inspector General\nThe White House\nUSA.gov"
+}
