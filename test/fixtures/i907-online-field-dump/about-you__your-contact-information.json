@@ -1,0 +1,223 @@
+{
+ "page": "about-you/your-contact-information",
+ "url": "https://my.uscis.gov/forms/request-for-premium-processing-service/<draftId>/about-you/your-contact-information",
+ "fields": [
+  {
+   "name": "applicant.yourContactInformation.contactInformation.daytimePhone",
+   "type": "text",
+   "label": "Daytime telephone number",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "formikFactoryUIMeta.applicant.yourContactInformation.contactInformation.sameAsDaytimePhone",
+   "type": "checkbox",
+   "label": "This is the same as my daytime telephone number.",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": [
+    {
+     "value": "false",
+     "label": "This is the same as my daytime telephone number."
+    }
+   ]
+  },
+  {
+   "name": "applicant.yourContactInformation.contactInformation.mobilePhone",
+   "type": "text",
+   "label": "Mobile telephone number",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.contactInformation.emailAddress",
+   "type": "text",
+   "label": "Email address",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.contactInformation.faxNumber",
+   "type": "text",
+   "label": "Fax number (if any)",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.inCareOfName",
+   "type": "text",
+   "label": "In care of name (if any)",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.country",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": true,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.addressLineOne",
+   "type": "text",
+   "label": "Address line 1\u2009*",
+   "question": "",
+   "required": true,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.addressLineTwo",
+   "type": "text",
+   "label": "Address line 2",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.city",
+   "type": "text",
+   "label": "City or town\u2009*",
+   "question": "",
+   "required": true,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.state",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": true,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.mailingAddress.zipCode",
+   "type": "text",
+   "label": "ZIP code\u2009*",
+   "question": "",
+   "required": true,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.isMailingEqualToPhysical",
+   "type": "radio",
+   "label": "Yes",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": [
+    {
+     "value": "true",
+     "label": "Yes"
+    },
+    {
+     "value": "false",
+     "label": "No"
+    }
+   ]
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.country",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.addressLineOne",
+   "type": "text",
+   "label": "Address line 1",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.addressLineTwo",
+   "type": "text",
+   "label": "Address line 2",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.city",
+   "type": "text",
+   "label": "City or town",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.state",
+   "type": "text",
+   "label": "",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": "combobox",
+   "options": []
+  },
+  {
+   "name": "applicant.yourContactInformation.physicalAddresses.zipCode",
+   "type": "text",
+   "label": "ZIP code",
+   "question": "",
+   "required": false,
+   "visible": true,
+   "role": null,
+   "options": []
+  }
+ ],
+ "nav": [
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/reason-for-request",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer-and-interpreter-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/getting-started/preparer",
+  "Your name -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-name",
+  "Your contact information -> /forms/request-for-premium-processing-service/<draftId>/about-you/your-contact-information",
+  "Other information -> /forms/request-for-premium-processing-service/<draftId>/about-you/other-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-1",
+  " -> /forms/request-for-premium-processing-service/<draftId>/your-request/related-case/related-case-page-2",
+  " -> /forms/request-for-premium-processing-service/<draftId>/additional-information/additional-information/additional-information",
+  " -> /forms/request-for-premium-processing-service/<draftId>/review-and-submit/review-your-request"
+ ],
+ "text": "Skip to main content\n An official website of the United States government Here\u2019s how you know \nMy Account \nResources\nSign Out\nI-907, Request for Premium Processing Service\nGetting Started\nAbout You\n\nYour name\n\nYour contact information\n\nOther information\n\nYour Request\nAdditional Information\nReview and Submit\nYou must complete all fields with an asterisk (*) to submit this form.\nHow may we contact you?\nDaytime telephone number\n\nProvide a 10-digit phone number.\n\nMobile telephone number\n\nThis is the same as my daytime telephone number.\n\nProvide a 10-digit phone number.\n\nEmail address\n\nExample: user@domain.com\n\nFax number (if any)\n\nProvide a 10-digit phone number.\n\nWhat is your current mailing address?\nWe will use your current mailing address to contact you throughout the application process. We may not be able to contact you if you do not provide a complete and valid address.\nIn care of name (if any)\n\nCountry\u2009*\n\nAddress line 1\u2009*\n\nStreet number and name\n\nAddress line 2\n\nApartment, suite, unit, or floor\n\nCity or town\u2009*\n\nState\u2009*\n\nZIP code\u2009*\n\nProvide a 5 or 9-digit ZIP code.\n\nIs your current mailing address the same as your physical address?\nIs your current mailing address the same as your physical address?\nYes\nNo\n\nWhat is your current physical address?\nCountry\n\nAddress line 1\n\nStreet number and name\n\nAddress line 2\n\nApartment, suite, unit, or floor\n\nCity or town\n\nState\n\nZIP code\n\nProvide a 5 or 9-digit ZIP code.\n\nBack\nNext\nReturn to top\nTopics \nCitizenship \nSchedule an Appointment\nFind an Authorized Doctor \nFind Study Resources \nContact USCIS\n\nUSCIS.gov\n\nAn official website of the U.S. Department of Homeland Security\n\nAbout USCIS\nAccessibility\nBudget and Performance\nDHS Components\nFOIA Requests\nNo FEAR Act Data\nPrivacy and Legal Disclaimers\nSite Map\nOffice of the Inspector General\nThe White House\nUSA.gov"
+}

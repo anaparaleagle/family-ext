@@ -11,6 +11,7 @@ import { I485_PAGES } from "../i485/form-descriptor";
 import { I485J_HOST_PATH, I485J_PAGES } from "../i485j/form-descriptor";
 import { I539_PAGES } from "../i539/form-descriptor";
 import { I765_PAGES } from "../i765/form-descriptor";
+import { I907_PAGES } from "../i907/form-descriptor";
 import { N400_PAGES } from "../n400/form-descriptor";
 import { FormConfig } from "./types";
 
@@ -117,9 +118,18 @@ export const I485J_CONFIG: FormConfig = {
   caseTypes: ["EB-1B-1C", "EB-1B", "EB-1C", "EB-2-PERM", "EB-3"],
 };
 
+export const I907_CONFIG: FormConfig = {
+  formType: "I-907",
+  hostPath: "/forms/request-for-premium-processing-service/",
+  label: "ParaLeagle I-907",
+  pages: I907_PAGES,
+  caseTypes: I539_CONFIG.caseTypes,
+};
+
 export const FORM_CONFIGS: FormConfig[] = [
   I130_CONFIG,
   I539_CONFIG,
+  I907_CONFIG,
   N400_CONFIG,
   I129_CONFIG,
   I765_CONFIG,
