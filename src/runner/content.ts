@@ -15,6 +15,8 @@ import { fillAll, fillPage, onLoginPage } from "./fill-chain";
 import type { UploadWalkContext } from "./fill-chain";
 import { auditPage, summarizeAudit } from "./audit";
 import { descriptorsForPage, fillUploadPageAll, strayDescriptors } from "./doc-flow";
+import { expireCaseData, keepCaseDataAlive, touchCaseData, watchCaseActivity } from "../engine/case-data";
+import { PREFERENCE_KEYS } from "../engine/storage-keys";
 import { STORAGE_KEYS } from "./payload";
 import { configForPath } from "./registry";
 import { FormConfig, FormPage, fieldNamesOf } from "./types";
@@ -35,6 +37,7 @@ interface LoadedPayload {
 }
 
 async function loadPayload(): Promise<LoadedPayload | null> {
+  await expireCaseData();
   const s = await chrome.storage.local.get([
     STORAGE_KEYS.fieldValues,
     STORAGE_KEYS.uploadPages,
@@ -81,6 +84,7 @@ async function loadPayloadFor(config: FormConfig): Promise<LoadedPayload | null>
     );
     return null;
   }
+  await touchCaseData("myuscis");
   return payload;
 }
 
@@ -156,8 +160,8 @@ async function handleUploadPage(
 
 const TOOLBAR_ID = "mk-family-toolbar";
 const BADGE_ID = "mk-family-badge";
-const TOOLBAR_POS_KEY = "mkFamilyToolbarPos";
-const TOOLBAR_COLLAPSED_KEY = "mkFamilyToolbarCollapsed";
+const TOOLBAR_POS_KEY = PREFERENCE_KEYS.toolbarPos;
+const TOOLBAR_COLLAPSED_KEY = PREFERENCE_KEYS.toolbarCollapsed;
 
 let statusEl: HTMLElement | null = null;
 
@@ -574,7 +578,7 @@ async function withRunLock(what: string, body: () => Promise<void>): Promise<voi
   }
   fillInProgress = true;
   try {
-    await body();
+    await keepCaseDataAlive("myuscis", body);
   } catch (err) {
     // A throw here used to end the run with NO log line at all — no stop reason,
     // no summary, nothing. Indistinguishable from "still working", which is
@@ -811,4 +815,5 @@ void loadFormMaps().then((maps) => {
     boot();
   }
   routeTimer = setInterval(watchRoute, 1000);
+  watchCaseActivity("myuscis", () => currentConfig() !== null);
 });

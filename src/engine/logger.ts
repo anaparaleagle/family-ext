@@ -14,8 +14,10 @@
 // the panel calls hydrateDebugLog() + renderDebugLogInto() to repaint the entire
 // run so far instead of only the lines emitted after the rebuild.
 
+import { ACCESS_TOKEN_KEY, DEBUG_LOG_KEY } from "./storage-keys";
+
 const CONTENT_ID = "mk-family-debug-content";
-const STORAGE_KEY = "mkFamilyDebugLog";
+const STORAGE_KEY = DEBUG_LOG_KEY;
 // Cap the persisted/in-memory history so a long session can't grow unbounded.
 // Raised from 500: a full I-539 walk now logs the plan order and the unsent
 // fields for each of ~20 pages, plus an option dump on any autocomplete miss.
@@ -106,6 +108,19 @@ export function resetDebugLog(): void {
   }
 }
 
+// Sign out removes the stored log; drop this tab's copy too, or its next line
+// would write the old run back.
+try {
+  chrome.storage.onChanged?.addListener((changes, area) => {
+    const token = changes[ACCESS_TOKEN_KEY];
+    if (area !== "local" || !token || token.newValue !== undefined) return;
+    resetDebugLog();
+    document.getElementById(CONTENT_ID)?.replaceChildren();
+  });
+} catch {
+  /* chrome unavailable */
+}
+
 // Per-line coloring — shared by the live append (dbg) and the bulk re-render
 // (renderDebugLogInto) so the two never drift.
 function applyLineStyle(line: HTMLElement, msg: string): void {
@@ -139,6 +154,7 @@ export function renderDebugLogInto(content: HTMLElement): void {
   content.scrollTop = content.scrollHeight;
 }
 
+/** Log field names and outcomes only, never a case value: this log is stored and pasted around. */
 export function dbg(...args: unknown[]): void {
   const msg = args
     .map((a) => (typeof a === "string" ? a : JSON.stringify(a)))

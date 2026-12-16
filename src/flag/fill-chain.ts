@@ -313,7 +313,7 @@ export async function fillSection(
         const reason =
           `not typed: ${amount(value)} is not above ${field.onlyAbove} ` +
           `(${amount(floor)}), and FLAG requires the To wage to be higher than the From`;
-        dbg(`  SKIPPED ${field.name}: ${reason}`);
+        dbg(`  SKIPPED ${field.name}: not above ${field.onlyAbove}`);
         outcomes.push({ name: field.name, status: "skipped", message: reason });
         continue;
       }
@@ -374,7 +374,7 @@ export async function fillSection(
       `input[name="${CSS.escape(field.name)}"]:checked`,
     );
     if (checked && checked.value.toLowerCase() === want.toLowerCase()) continue;
-    dbg(`  re-asserting ${field.name} -> "${want}" (was "${checked?.value ?? "unset"}")`);
+    dbg(`  re-asserting ${field.name} (${checked ? "another option was picked" : "unset"})`);
     const again = await setFlagValue(field, want);
     await sleep(TUNE.REASSERT_SETTLE_MS);
     const outcome = outcomes.find((o) => o.name === field.name);
@@ -387,7 +387,7 @@ export async function fillSection(
     // answer for F.10a — the calculator owns the wage unit and FLAG greys the
     // radios out until it has applied one — and the old step 7b had no way to
     // say so, which is how a correct refusal read as a failed field.
-    dbg(`  ${field.name} would not re-assert: ${again.message}`);
+    dbg(`  ${field.name} would not re-assert`);
     Object.assign(outcome, classify(field, again, lockedReason));
   }
 

@@ -177,7 +177,7 @@ export async function fillAddRows(spec: FlagAddRowsSpec, rows: RowValues[]): Pro
       await sleep(800);
       if (!tableText().some((t) => key && t.includes(key))) res = await addOne(spec, row, label);
     }
-    dbg(`  ${spec.rowsKey} row ${label}: ${res.status}${res.message ? ` (${res.message})` : ""}`);
+    dbg(`  ${spec.rowsKey} row ${out.length + 1}: ${res.status}`);
     out.push(res);
     await sleep(800);
   }

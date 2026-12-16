@@ -151,7 +151,7 @@ async function setTypedPhone(field: FlagField, el: HTMLInputElement, value: stri
     if (now && digits(shown).endsWith(national) && !requiredError(now)) {
       return ok(field.name, `typed phone (${shown})`);
     }
-    dbg(`  phone ${field.name}: attempt ${attempt} shows "${shown}" ${requiredError(now ?? box)}`);
+    dbg(`  phone ${field.name}: attempt ${attempt} not kept ${requiredError(now ?? box)}`);
   }
   const now = (locateFlagField(field) as HTMLInputElement | null) ?? el;
   return fail(

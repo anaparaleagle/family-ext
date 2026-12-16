@@ -249,7 +249,7 @@ describe("I-539 planPageFill (pure)", () => {
       "gettingStarted.preparer.name.lastName": "Kennedy",
       "gettingStarted.preparer.business": "Law Offices of Mary Kennedy, LLC",
       "gettingStarted.preparer.contact.daytimePhone": "8472201560",
-      "gettingStarted.preparer.contact.emailAddress": "legal@mkimmigrationlaw.com",
+      "gettingStarted.preparer.contact.emailAddress": "legal@example.com",
       // SOF-1004: the mobile IS planned now. This assertion was inverted — it used
       // to require mobile NOT be planned, because when SOF-892 shipped there was no
       // firm mobile to send. The backend now sends firm.mobile_phone, so refusing to

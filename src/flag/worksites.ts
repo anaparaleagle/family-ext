@@ -130,7 +130,7 @@ export async function fillWorksiteTable(
       continue;
     }
     const res = await addOne(spec, row);
-    dbg(`  worksite ${row.city}: ${res.status}${res.message ? ` (${res.message})` : ""}`);
+    dbg(`  worksite ${out.length + 1}: ${res.status}`);
     out.push(res);
     await sleep(800);
   }

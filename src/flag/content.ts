@@ -25,33 +25,18 @@ import {
 } from "./fill-chain";
 import { describeField, unanswered } from "./modal";
 import { flushUnmappedFields } from "../engine/telemetry";
-import { FLAG_CONFIGS } from "./registry";
+import { expireCaseData, keepCaseDataAlive, touchCaseData, watchCaseActivity } from "../engine/case-data";
+import { ACCESS_TOKEN_KEY, PREFERENCE_KEYS } from "../engine/storage-keys";
+import { FLAG_CONFIGS, FLAG_KEYS } from "./registry";
 import { FlagDocument, FlagFormConfig } from "./types";
 import { readSection, scrapeReviewFields } from "./review";
 import { goToSection, reviewPageErrors, reviewPageLoaded } from "./nav";
 import { loadFormMaps } from "../engine/form-maps";
 
-/** Storage keys for the FLAG side. Separate from the myUSCIS payload keys so a
- * loaded DOL form cannot be mistaken for a loaded I-130 or vice versa. */
 const KEYS = {
-  fieldValues: "flagFieldValues",
-  // Worksites past the first, each a patch of Section F names. The ETA-9035
-  // takes several places of employment, one committed row each.
-  extraRows: "flagExtraRows",
-  // Set once those rows have been typed for this load, so a second press of
-  // Fill cannot restart the loop and type worksite 2 over worksite 1. This is
-  // the old extension's `lcaExtrasFilled`, and it exists for the same reason.
-  extraRowsDone: "flagExtraRowsDone",
-  formType: "flagFormType",
-  caseId: "flagCaseId",
-  caseLabel: "flagCaseLabel",
-  documents: "flagDocuments",
-  appendixRows: "flagAppendixRows",
-  accessToken: "accessToken",
-  apiBaseUrl: "apiBaseUrl",
-  // SOF-2191 — the FLAG values read back so far this review, accumulated
-  // across every section visited (FLAG shows one section at a time).
-  reviewValues: "lcaReviewValues",
+  ...FLAG_KEYS,
+  accessToken: ACCESS_TOKEN_KEY,
+  apiBaseUrl: PREFERENCE_KEYS.apiBaseUrl,
 } as const;
 
 const DEFAULT_API_BASE_URL = "http://localhost:8001/api/v1";
@@ -103,6 +88,7 @@ function contextAlive(): boolean {
  * this file has no fetch of its own.
  */
 async function loadValues(config: FlagFormConfig): Promise<Loaded | null> {
+  await expireCaseData();
   const stored = await chrome.storage.local.get([
     KEYS.fieldValues,
     KEYS.extraRows,
@@ -132,6 +118,7 @@ async function loadValues(config: FlagFormConfig): Promise<Loaded | null> {
       );
       return null;
     }
+    await touchCaseData("flag");
     return {
       fieldValues: cached,
       extraRows: (stored[KEYS.extraRows] as RowValues[]) ?? [],
@@ -176,6 +163,7 @@ async function loadValues(config: FlagFormConfig): Promise<Loaded | null> {
     [KEYS.documents]: documents,
     [KEYS.appendixRows]: appendixRows,
     [KEYS.formType]: config.formType,
+    [KEYS.loadedAt]: Date.now(),
   });
   await chrome.storage.local.remove(KEYS.extraRowsDone);
   return { fieldValues, extraRows, documents, appendixRows, report: res.data.autofill_report ?? {}, caseId };
@@ -234,6 +222,7 @@ const LOADED_ID = "mk-flag-loaded";
 async function showLoadedCase(config: FlagFormConfig): Promise<void> {
   const el = document.getElementById(LOADED_ID);
   if (!el || !contextAlive()) return;
+  await expireCaseData();
   const stored = await chrome.storage.local.get([KEYS.caseLabel, KEYS.caseId, KEYS.formType, KEYS.fieldValues]);
   const values = stored[KEYS.fieldValues] as Record<string, string> | undefined;
   const form = stored[KEYS.formType] as string | undefined;
@@ -250,10 +239,11 @@ async function showLoadedCase(config: FlagFormConfig): Promise<void> {
   }
 }
 
-function setStatus(msg: string): void {
+/** `logged` replaces `msg` in the debug log when `msg` can quote a case value. */
+function setStatus(msg: string, logged: string = msg): void {
   const el = document.getElementById(STATUS_ID);
   if (el) el.textContent = msg;
-  dbg(`status: ${msg}`);
+  dbg(`status: ${logged}`);
 }
 
 function button(label: string, onClick: () => void): HTMLButtonElement {
@@ -341,7 +331,7 @@ async function withLock(what: string, body: () => Promise<void>): Promise<void> 
   }
   running = true;
   try {
-    await body();
+    await keepCaseDataAlive("flag", body);
   } catch (err) {
     // Never let this escape: the click handlers fire these as `void`, so an
     // escaping rejection ends the run with nothing written to the log — the exact
@@ -481,6 +471,24 @@ async function recordExtraRows(sections: SectionOutcome[]): Promise<void> {
   if (rows.length > 1) await chrome.storage.local.set({ [KEYS.extraRowsDone]: true });
 }
 
+/** What happened to each box, without the messages: those can quote a case value. */
+function logSection(s: SectionOutcome): void {
+  const steps = [
+    s.reached ? "" : "not reached",
+    s.commit ? `commit ${s.commit}` : "",
+    s.modal ? `calculator ${s.modal.status}` : "",
+    s.pwd ? `PWD lookup ${s.pwd.status}` : "",
+    ...(s.rows ?? []).map((r, i) => `row ${i + 1} ${r.status}`),
+    ...(s.worksites ?? []).map((w, i) => `worksite ${i + 1} ${w.status}`),
+    ...(s.appendix ?? []).map((a, i) => `appendix row ${i + 1} ${a.status}`),
+    ...(s.documents ?? []).map((d, i) => `document ${i + 1} ${d.status}`),
+  ].filter(Boolean);
+  dbg(`section ${s.title}${steps.length ? `: ${steps.join(", ")}` : ""}`);
+  for (const f of s.fields) dbg(`  ${f.name}: ${f.status}`);
+  const missed = s.modal ? unanswered(s.modal.fields) : [];
+  if (missed.length) dbg(`  calculator inputs not answered: ${missed.map((f) => f.name).join(", ")}`);
+}
+
 async function onFillSection(config: FlagFormConfig): Promise<void> {
   await withLock("Fill section", async () => {
     resetDebugLog();
@@ -510,7 +518,9 @@ async function onFillSection(config: FlagFormConfig): Promise<void> {
         (skipped.length ? `, ${skipped.length} left for a reason (see the log)` : "") +
         ". Press FLAG's own Continue to save." +
         (notes ? ` ${notes}` : ""),
+      `${outcome.title}: ${filled} filled, ${failed.length} failed, ${locked.length} locked, ${skipped.length} skipped`,
     );
+    logSection(outcome);
   });
 }
 
@@ -543,9 +553,13 @@ async function onFillAll(config: FlagFormConfig): Promise<void> {
             "sections after it were not touched."
           : " Nothing was submitted — the walk never presses Submit, Sign or Certify. " +
             "Check every value before you file."),
+      summarise(report) +
+        ` ${committed} section(s) committed, ${open} FLAG error(s) left.` +
+        (report.blockedAt ? ` STOPPED at "${report.blockedAt}".` : ""),
     );
     renderReport(problemLines(report), reviewHeading(report));
-    dbg(JSON.stringify(report, null, 1));
+    for (const section of report.sections) logSection(section);
+    if (report.unclaimed.length) dbg(`unclaimed: ${report.unclaimed.join(", ")}`);
   });
 }
 
@@ -612,11 +626,13 @@ interface ReviewContext {
 }
 
 async function reviewContext(): Promise<ReviewContext | null> {
+  await expireCaseData();
   const stored = await chrome.storage.local.get([
     KEYS.caseId, KEYS.accessToken, KEYS.apiBaseUrl,
   ]);
   const caseId = stored[KEYS.caseId] as string | undefined;
   if (!caseId) return null;
+  await touchCaseData("flag");
   return {
     apiBaseUrl: (stored[KEYS.apiBaseUrl] as string) ?? DEFAULT_API_BASE_URL,
     caseId,
@@ -917,6 +933,7 @@ function boot(): void {
 }
 
 if (contextAlive()) {
+  watchCaseActivity("flag", () => currentConfig() !== null);
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !(KEYS.caseLabel in changes || KEYS.fieldValues in changes)) return;
     const config = currentConfig();
