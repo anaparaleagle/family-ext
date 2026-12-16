@@ -111,7 +111,7 @@ not appeal a violation that is real — it costs days and clears nothing.
     Holds the signed-in user's session token and the case data loaded for the
     form currently being filled, so the toolbar on the page can use it. It stays
     in local extension storage on the user's own machine and is cleared on sign
-    out, and the case data expires 30 minutes after it is loaded.
+    out, and the case data expires 30 minutes after it was last used.
 
 Host permission — `https://my.uscis.gov/*`
 

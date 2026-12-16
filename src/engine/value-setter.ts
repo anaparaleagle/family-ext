@@ -431,7 +431,7 @@ async function setCurrency(el: HTMLInputElement, value: string): Promise<boolean
   if (sameMoney(el.value, amount)) return true;
 
   dbg(
-    `value-setter: currency "${el.getAttribute("name")}" wanted ${amount}, box holds "${el.value}"`,
+    `value-setter: currency "${el.getAttribute("name")}" — the box does not hold the amount we typed`,
   );
   return false;
 }
@@ -559,11 +559,11 @@ function setRadio(name: string, value: string, locate?: LocateSpec): RadioResult
   if (chosen && lockedByPage(chosen)) {
     // A click on a disabled radio is dropped, but `click()` still returns, so
     // without this the run reports a wage level FLAG is still asking for.
-    dbg(`value-setter: "${name}" option "${value}" is disabled — leaving it alone`);
+    dbg(`value-setter: the wanted option of "${name}" is disabled — leaving it alone`);
     return "locked";
   }
   if (chosen) return clickRadio(chosen) ? "set" : "miss";
-  dbg(`value-setter: no radio option matched "${value}" for "${name}" (${radios.length} options)`);
+  dbg(`value-setter: no radio option matched our value for "${name}" (${radios.length} options)`);
   // Name what WAS on the page. A radio miss is either a value we do not send in
   // the page's vocabulary (fix the backend map) or a group that is not really
   // there (fix the reveal) — and "0 options" vs "3 options that all differ"
@@ -650,7 +650,7 @@ function setSelect(el: HTMLSelectElement, value: string): boolean {
     }
   }
   if (selectWageYear(el, value)) return true;
-  dbg(`value-setter: option "${value}" not in select "${el.getAttribute("name")}"`);
+  dbg(`value-setter: our value is not an option of select "${el.getAttribute("name")}"`);
   return false;
 }
 
@@ -675,7 +675,7 @@ function selectWageYear(el: HTMLSelectElement, value: string): boolean {
     if (txt.includes(start) && txt.includes(end)) {
       el.value = opt.value;
       el.dispatchEvent(new Event("change", { bubbles: true }));
-      dbg(`value-setter: matched wage year "${value}" to "${txt.trim()}"`);
+      dbg(`value-setter: matched wage year on "${el.getAttribute("name")}"`);
       return true;
     }
   }
@@ -865,13 +865,18 @@ const MAX_LOGGED_OPTIONS = 25;
  * value / genuinely absent). Shared by the autocomplete diagnostic and the MUI
  * Select diagnostic — the evidence a miss must leave behind is the same for
  * both, only how the list gets on screen differs.
+ *
+ * `listLabels` only for a list our value did not filter: what is left of a
+ * filtered one gives the value away.
  */
-function reportOptionsVerdict(value: string, options: string[], label: string): void {
+function reportOptionsVerdict(value: string, options: string[], label: string, listLabels: boolean): void {
   if (options.length === 0) return;
   dbg(`  ${label} (${options.length}):`);
-  for (const o of options.slice(0, MAX_LOGGED_OPTIONS)) dbg(`    ${JSON.stringify(o)}`);
-  if (options.length > MAX_LOGGED_OPTIONS) {
-    dbg(`    ...and ${options.length - MAX_LOGGED_OPTIONS} more`);
+  if (listLabels) {
+    for (const o of options.slice(0, MAX_LOGGED_OPTIONS)) dbg(`    ${JSON.stringify(o)}`);
+    if (options.length > MAX_LOGGED_OPTIONS) {
+      dbg(`    ...and ${options.length - MAX_LOGGED_OPTIONS} more`);
+    }
   }
   // The punctuation/spacing verdict — the whole point of the exercise.
   const key = labelKey(value);
@@ -881,12 +886,9 @@ function reportOptionsVerdict(value: string, options: string[], label: string): 
     // is wrong and there is no captured table to go and fix. The only thing
     // that differed between the read that missed and this one is TIME.
     dbg(`  VERDICT: the option is there and IDENTICAL to our value.`);
-    dbg(`    live and ours: ${JSON.stringify(value)}`);
     dbg(`    So the list had not rendered when we read it - a timing miss, not a bad value.`);
   } else if (twin) {
     dbg(`  VERDICT: the option IS there but the text differs.`);
-    dbg(`    live:  ${JSON.stringify(twin)}`);
-    dbg(`    ours:  ${JSON.stringify(value)}`);
     dbg(`    Same letters+digits, different punctuation/spacing -> OUR VALUE IS WRONG.`);
   } else {
     const near = options.filter((o) => {
@@ -894,8 +896,7 @@ function reportOptionsVerdict(value: string, options: string[], label: string): 
       return k.includes(key.slice(0, 12)) || key.includes(k.slice(0, 12));
     });
     if (near.length) {
-      dbg(`  VERDICT: no exact twin. Closest live label(s):`);
-      for (const o of near.slice(0, 5)) dbg(`    ${JSON.stringify(o)}`);
+      dbg(`  VERDICT: no exact twin, ${near.length} similar label(s).`);
     } else {
       dbg(`  VERDICT: nothing resembling this value is in the list at all.`);
     }
@@ -912,7 +913,7 @@ function reportOptionsVerdict(value: string, options: string[], label: string): 
  *   - THE LIST WAS EMPTY -> what we typed over-filtered it. myUSCIS filters
  *     per keystroke, so one wrong character leaves nothing to click. The fix is
  *     ours: type less, then match. To recover the real labels anyway, this
- *     re-types just the FIRST WORD and dumps what renders.
+ *     re-types just the FIRST WORD and compares what renders.
  *
  *   - THE LIST HAD OPTIONS but none matched -> the label differs from the value
  *     we were given. `labelKey` then says whether it differs only by
@@ -923,12 +924,11 @@ async function diagnoseAutocompleteMiss(el: HTMLInputElement, value: string): Pr
   const name = el.getAttribute("name") ?? el.id ?? "(unnamed)";
   const shown = renderedOptions(el);
   dbg(`value-setter: DIAGNOSTIC for "${name}"`);
-  dbg(`  we typed: ${JSON.stringify(value)} (${value.length} chars)`);
-  dbg(`  options rendered after typing that: ${shown.length}`);
+  dbg(`  options rendered after typing our value: ${shown.length}`);
 
   if (shown.length > 0) {
     dbg(`  So the list was NOT empty — the matcher rejected every option.`);
-    reportOptionsVerdict(value, shown, "options on screen");
+    reportOptionsVerdict(value, shown, "options on screen", false);
     return;
   }
 
@@ -936,15 +936,15 @@ async function diagnoseAutocompleteMiss(el: HTMLInputElement, value: string): Pr
   const firstWord = (value.match(/[A-Za-z0-9]+/) ?? [""])[0];
   if (!firstWord) return;
   dbg(`  The list was EMPTY -> what we typed over-filtered it.`);
-  dbg(`  Re-typing just ${JSON.stringify(firstWord)} to read the real labels (selects nothing):`);
+  dbg(`  Re-typing just the first word to compare the real labels (selects nothing):`);
   await typeInto(el, firstWord);
   await sleep(1500);
-  reportOptionsVerdict(value, renderedOptions(el), `options for ${JSON.stringify(firstWord)}`);
+  reportOptionsVerdict(value, renderedOptions(el), "options for the first word", false);
   // Restore the input to exactly what it held on failure, so this diagnostic
   // leaves no trace in the form state.
   await typeInto(el, value);
   await sleep(300);
-  dbg(`  restored the input to ${JSON.stringify(value)} — diagnostic changed nothing`);
+  dbg(`  restored the input — diagnostic changed nothing`);
 }
 
 /** Strip a leading option CODE, e.g. "F1 - Student, ..." -> "Student, ...". The
@@ -1136,7 +1136,7 @@ async function setSearch(el: HTMLInputElement, value: string): Promise<boolean> 
   // checked this first and it is the cheapest possible answer: the widget has
   // already told us, by id, which option it has highlighted for this query.
   if (await clickActiveDescendant(el)) {
-    dbg(`value-setter: took ${JSON.stringify(value)} from aria-activedescendant`);
+    dbg(`value-setter: took the option for "${el.getAttribute("name") ?? el.id}" from aria-activedescendant`);
     return true;
   }
   if (await selectRenderedOption(value, el)) return true;
@@ -1149,7 +1149,7 @@ async function setSearch(el: HTMLInputElement, value: string): Promise<boolean> 
     await typeInto(el, value);
     await sleep(RETYPE_SETTLE_MS);
     if (await selectRenderedOption(value, el)) {
-      dbg(`value-setter: matched ${JSON.stringify(value)} on a second pass — the list was late`);
+      dbg(`value-setter: matched "${el.getAttribute("name") ?? el.id}" on a second pass — the list was late`);
       return true;
     }
   }
@@ -1160,12 +1160,12 @@ async function setSearch(el: HTMLInputElement, value: string): Promise<boolean> 
     await typeInto(el, probe);
     await sleep(1200);
     if (await selectRenderedOption(value, el)) {
-      dbg(`value-setter: matched "${value}" after typing just ${JSON.stringify(probe)}`);
+      dbg(`value-setter: matched "${el.getAttribute("name") ?? el.id}" after typing only part of the value`);
       return true;
     }
   }
 
-  dbg(`value-setter: no autocomplete option matched "${value}" for "${el.getAttribute("name") ?? el.id}"`);
+  dbg(`value-setter: no autocomplete option matched our value for "${el.getAttribute("name") ?? el.id}"`);
   await diagnoseAutocompleteMiss(el, value);
   // Diagnosed FIRST (it reads the options our query rendered), then undone. Typing
   // a query is not an answer, so a miss must leave the field exactly as the client
@@ -1288,7 +1288,6 @@ async function diagnoseMuiSelectMiss(
 ): Promise<void> {
   const name = el.getAttribute("name") ?? "(unnamed)";
   dbg(`value-setter: DIAGNOSTIC for "${name}" (MUI Select)`);
-  dbg(`  we wanted to click: ${JSON.stringify(value)} (${value.length} chars)`);
   let shown = renderedOptions(combo);
   if (shown.length === 0) {
     dbg(`  no options on screen — opening the popup to read the labels (typing cannot open a Select):`);
@@ -1299,7 +1298,7 @@ async function diagnoseMuiSelectMiss(
     dbg(`  the popup rendered NOTHING even after mouse + keyboard opens — the control may be disabled`);
     return;
   }
-  reportOptionsVerdict(value, shown, "options in the popup");
+  reportOptionsVerdict(value, shown, "options in the popup", true);
 }
 
 /**
@@ -1324,7 +1323,7 @@ async function setMuiSelect(
     const outcome = await pickMuiSelectOption(el, combo, value, name, commitValue);
     if (outcome !== "no-commit") return outcome === "ok";
     if (attempt < MUISELECT_ATTEMPTS) {
-      dbg(`value-setter: picking "${value}" again on "${name}" — the first click did not stick`);
+      dbg(`value-setter: picking again on "${name}" — the first click did not stick`);
       closeMuiSelectPopup(combo);
       await sleep(MUISELECT_RETRY_WAIT_MS);
     }
@@ -1352,7 +1351,7 @@ async function pickMuiSelectOption(
 
   const picked = await selectRenderedOption(value, combo);
   if (!picked) {
-    dbg(`value-setter: no select option matched "${value}" for "${name}"`);
+    dbg(`value-setter: no select option matched our value for "${name}"`);
     await diagnoseMuiSelectMiss(el, combo, value);
     closeMuiSelectPopup(combo);
     return "fail";
@@ -1363,7 +1362,7 @@ async function pickMuiSelectOption(
   for (;;) {
     const committed = want !== undefined ? el.value === want : el.value !== before;
     if (committed) {
-      dbg(`value-setter: "${name}" committed ${JSON.stringify(el.value)} for ${JSON.stringify(value)}`);
+      dbg(`value-setter: "${name}" committed`);
       return "ok";
     }
     if (Date.now() >= deadline) break;
@@ -1374,16 +1373,14 @@ async function pickMuiSelectOption(
     // simply already have held the right answer. Say so rather than failing a
     // click that landed on the right label.
     dbg(
-      `value-setter: clicked ${JSON.stringify(value)} on "${name}" but no expected code is ` +
-        `declared and the hidden input still holds ${JSON.stringify(before)} — treating as set`,
+      `value-setter: clicked our option on "${name}" but no expected code is ` +
+        `declared and the hidden input did not change — treating as set`,
     );
     return "ok";
   }
   dbg(
-    `value-setter: clicked ${JSON.stringify(value)} but the hidden "${name}" input holds ` +
-      `${JSON.stringify(el.value)}` +
-      (want !== undefined ? ` (expected ${JSON.stringify(want)})` : "") +
-      ` — the selection did NOT commit`,
+    `value-setter: clicked our option but the hidden "${name}" input does not hold ` +
+      `the expected code — the selection did NOT commit`,
   );
   return "no-commit";
 }

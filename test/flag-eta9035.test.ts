@@ -133,9 +133,9 @@ describe("descriptor vs the live capture", () => {
 
   it("recognises a 9035 application URL from the capture's pattern, and nothing else", () => {
     const p = ETA9035_CONFIG.urlPattern;
-    expect(p.test("/dashboard/application/9035/6ac7c38a36551c001c88422a")).toBe(true);
+    expect(p.test("/dashboard/application/9035/0123456789abcdef01234567")).toBe(true);
     expect(p.test("/dashboard/application/9141/6a831a2313a71d001e967db2")).toBe(false);
-    expect(new RegExp(CAPTURE.urlPattern).test("https://flag.dol.gov/dashboard/application/9035/6ac7c38a36551c001c88422a")).toBe(true);
+    expect(new RegExp(CAPTURE.urlPattern).test("https://flag.dol.gov/dashboard/application/9035/0123456789abcdef01234567")).toBe(true);
   });
 });
 
@@ -294,7 +294,7 @@ describe("navigation", () => {
 
 describe("registry", () => {
   it("routes a 9035 path to this descriptor", () => {
-    expect(flagConfigForPath("/dashboard/application/9035/6ac7c38a36551c001c88422a")?.formType).toBe("ETA-9035E");
+    expect(flagConfigForPath("/dashboard/application/9035/0123456789abcdef01234567")?.formType).toBe("ETA-9035E");
     expect(FLAG_CONFIGS).toContain(ETA9035_CONFIG);
   });
 

@@ -1,7 +1,7 @@
 {
   "form": "I-539, Application To Extend/Change Nonimmigrant Status (guided online, my.uscis.gov)",
   "captured": "2026-07-15",
-  "captureAccount": "legal-rep (h1b-team@mkimmigrationlaw.com), Individual client \"test, test\"; screens 00-22b from throwaway draft 13212561 (deleted), screen 23 (review) from throwaway draft 13218429 (deleted)",
+  "captureAccount": "legal-rep (legal-rep@example.com), Individual client \"test, test\"; screens 00-22b from throwaway draft 13212561 (deleted), screen 23 (review) from throwaway draft 13218429 (deleted)",
   "draftUrlBase": "https://my.uscis.gov/forms/application-to-extend-change-nonimmigrant-status/<draftId>/<path>?app_to_rep_id=<uuid>",
   "entryPath": "file-form: select Individual client (#client) -> I-539 (#fileForm) -> Start form -> confirm \"Yes, continue\" -> /start/overview -> Next -> /start/start-application -> Start -> /getting-started/basis-of-eligibility (draftId now in URL)",
   "screens": [

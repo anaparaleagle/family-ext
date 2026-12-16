@@ -31,6 +31,8 @@
 // changes case state; a GET never should).
 
 import { ALLOWED_API_ORIGINS } from "./api-config";
+import { expireCaseData } from "./case-data";
+import { DEBUG_LOG_KEY } from "./storage-keys";
 
 /**
  * Family API origins. Requests here carry the caller's Firebase bearer token.
@@ -306,7 +308,18 @@ function handleSlackPost(
     );
 }
 
+// Expire idle case data whenever this worker runs. Switching tabs wakes it, which
+// needs no extra permission; chrome.alarms would.
+void expireCaseData();
+chrome.runtime.onStartup?.addListener(() => void expireCaseData());
+chrome.tabs?.onActivated?.addListener(() => void expireCaseData());
+chrome.runtime.onInstalled?.addListener(() => {
+  void chrome.storage.local.remove(DEBUG_LOG_KEY);
+  void expireCaseData();
+});
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  void expireCaseData();
   if (message?.type === "DOWNLOAD_FILE") {
     handleDownloadFile(message, sendResponse);
     return true; // keep channel open for async sendResponse

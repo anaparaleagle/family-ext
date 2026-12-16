@@ -442,10 +442,10 @@ describe("value-setter: diagnosing an autocomplete miss", () => {
     const res = await setValue({ name: "addr.country", kind: "search" }, "United States");
     expect(res.success).toBe(false);
     const log = debugLog.join("\n");
-    expect(log).toContain("options rendered after typing that: 0");
+    expect(log).toContain("options rendered after typing our value: 0");
     expect(log).toMatch(/The list was EMPTY -> what we typed over-filtered it/);
     // And it re-types the first word to recover the labels...
-    expect(log).toContain('Re-typing just "United"');
+    expect(log).toContain("Re-typing just the first word");
     // ...then puts the input back, so the diagnostic is invisible to the form.
     //
     // Asserted through the log, not through el.value, and the reason matters:
@@ -454,7 +454,8 @@ describe("value-setter: diagnosing an autocomplete miss", () => {
     // would prove nothing either way. The log line does guard the thing that
     // could actually regress — someone deleting the restore. The restore itself
     // is only truly exercised in a real browser.
-    expect(log).toContain('restored the input to "United States"');
+    expect(log).toContain("restored the input");
+    expect(log, "a case value reached the log").not.toContain("United");
   }, 20000);
 });
 

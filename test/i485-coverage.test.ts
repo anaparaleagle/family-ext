@@ -553,7 +553,7 @@ describe("I-485J eligibility selection", () => {
     expect(warned, "nothing in the run log says the eligibility was left unselected").not.toEqual(
       [],
     );
-    if (reason) expect(warned.join("\n")).toContain(reason);
+    if (reason) expect(warned.join("\n")).toContain("not a known option");
   });
 
   it("selects nothing and warns when the backend sent no reason at all", () => {

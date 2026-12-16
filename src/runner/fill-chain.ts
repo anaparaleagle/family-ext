@@ -180,7 +180,7 @@ function activeRowShape(
   const shape = variants.shapes[chosen];
   if (!shape) {
     dbg(
-      `fill: row ${rowIndex} type "${chosen}" is not a known shape — ` +
+      `fill: row ${rowIndex} type is not a known shape — ` +
         `planning every field and letting the page decide`,
     );
     return null;
@@ -232,7 +232,7 @@ export function planPageFill(
     if (field.strictValueMap && !(sent && field.valueMap?.[sent] !== undefined)) {
       dbg(
         sent
-          ? `fill: "${sent}" is not a known option for ${name} — selecting nothing`
+          ? `fill: the value sent is not a known option for ${name} — selecting nothing`
           : `fill: no value for ${name} — selecting nothing`,
       );
       return;

@@ -1,5 +1,5 @@
 {
-  "_source": "Live read of a throwaway ETA-9035/9035E draft on flag.dol.gov, 2026-10-08, account varis@paraleagle.ai, draft 6ac7c38a36551c001c88422a. Pass 1 = every section with no answers; pass 2 = gating radios clicked one at a time and the new inputs diffed.",
+  "_source": "Live read of a throwaway ETA-9035/9035E draft on flag.dol.gov, 2026-10-08, account staff@example.com, draft 0123456789abcdef01234567. Pass 1 = every section with no answers; pass 2 = gating radios clicked one at a time and the new inputs diffed.",
   "urlPattern": "^https://flag\\.dol\\.gov/dashboard/application/9035/[0-9a-f]+",
   "navigation": "Sidebar li.page-item; section letter is a separate element, match by title text. Sidebar click switches section; FLAG autosaves ('Case has been updated' toasts).",
   "yesNo": "Radio values are \"YES\" / \"NO\" (upper case) on B.4, F.2, G.1, H.1, H.2, H.3, H.5, H.6.",

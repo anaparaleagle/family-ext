@@ -4,6 +4,7 @@
 // waits. The built-in descriptors stay as the fallback for any form the
 // backend leaves out, sends malformed, or when it cannot be reached.
 
+import { PREFERENCE_KEYS } from "./storage-keys";
 import { FLAG_CONFIGS } from "../flag/registry";
 import { FlagFormConfig } from "../flag/types";
 import { FORM_CONFIGS } from "../runner/registry";
@@ -11,7 +12,7 @@ import { FormConfig } from "../runner/types";
 import { applyTuning } from "./tuning";
 
 export const MAPS_SCHEMA = 1;
-export const MAPS_STORAGE_KEY = "formMaps";
+export const MAPS_STORAGE_KEY = PREFERENCE_KEYS.formMaps;
 export const MAPS_PATH = "/forms/ext-maps/";
 
 export interface FormMapsPayload {

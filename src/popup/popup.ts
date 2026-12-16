@@ -16,6 +16,7 @@ import {
 import { STORAGE_KEYS, MyuscisPayload } from "../runner/payload";
 import { FORM_CONFIGS, formTypeForCaseType } from "../runner/registry";
 import { apiEnvOptions, allowedApiOrigins, resolveApiBaseUrl } from "../engine/api-config";
+import { clearSession, expireCaseData } from "../engine/case-data";
 import { MAPS_STORAGE_KEY, MapsStatus, loadFormMaps, refreshFormMaps } from "../engine/form-maps";
 
 /** Shown whenever the backend rejects our Firebase token. */
@@ -182,16 +183,19 @@ async function handleLogin(): Promise<void> {
 }
 
 async function handleLogout(): Promise<void> {
-  await signOut(auth);
-  await chrome.storage.local.remove([
-    STORAGE_KEYS.accessToken,
-    STORAGE_KEYS.fieldValues,
-    STORAGE_KEYS.uploadPages,
-    STORAGE_KEYS.caseId,
-    STORAGE_KEYS.formType,
-    STORAGE_KEYS.loadedAt,
-  ]);
-  showLogin();
+  try {
+    await signOut(auth);
+  } finally {
+    await clearSession();
+    cases = [];
+    selectedCaseId = "";
+    caseSearch.value = "";
+    personRow.style.display = "none";
+    personSelect.innerHTML = "";
+    showSelected();
+    setStatus("");
+    showLogin();
+  }
 }
 
 function showLogin(): void {
@@ -240,7 +244,7 @@ function showSelected(): void {
   selectedCaseEl.textContent = label ? `Selected: ${label}` : "";
 }
 
-function selectCase(id: string, persist: boolean): void {
+function selectCase(id: string): void {
   selectedCaseId = id;
   const label = selectedLabel();
   caseSearch.value = label;
@@ -249,7 +253,7 @@ function selectCase(id: string, persist: boolean): void {
   showSelected();
   followCaseType(cases.find((c) => c.id === id)?.case_type);
   void loadPeople(id);
-  if (persist) void chrome.storage.local.set({ [SELECTED_CASE_KEY]: { id, label } });
+  void chrome.storage.local.set({ [SELECTED_CASE_KEY]: { id } });
 }
 
 function setEmpty(msg: string): void {
@@ -322,7 +326,7 @@ async function loadCases(): Promise<void> {
     cases = [...merged.values()];
     const stored = await chrome.storage.local.get(SELECTED_CASE_KEY);
     const saved = stored[SELECTED_CASE_KEY] as { id?: string } | undefined;
-    if (saved?.id && cases.some((c) => c.id === saved.id)) selectCase(saved.id, false);
+    if (saved?.id && cases.some((c) => c.id === saved.id)) selectCase(saved.id);
     else renderCases(caseSearch.value || "");
   } catch {
     cases = [];
@@ -468,7 +472,7 @@ caseSearch.addEventListener("focus", () => {
 caseList.addEventListener("click", (e) => {
   const row = (e.target as HTMLElement).closest<HTMLElement>(".case-row");
   if (!row?.dataset.id) return;
-  selectCase(row.dataset.id, true);
+  selectCase(row.dataset.id);
 });
 /**
  * Load the people on the chosen case into the applicant picker.
@@ -610,11 +614,11 @@ function showMapsStatus(status: MapsStatus): void {
 
 async function init(): Promise<void> {
   await loadFormMaps();
+  await expireCaseData();
   const stored = await chrome.storage.local.get([
     STORAGE_KEYS.apiBaseUrl,
     STORAGE_KEYS.fieldValues,
     STORAGE_KEYS.formType,
-    STORAGE_KEYS.loadedAt,
   ]);
   // Resolve the persisted host up front — a retired URL, or a localhost one this
   // build no longer has permission for — then persist the healed value and select
@@ -630,18 +634,8 @@ async function init(): Promise<void> {
 
   useApi(resolvedApi);
 
-  // Expire stale loaded data after 30 minutes.
-  const loadedAt = stored[STORAGE_KEYS.loadedAt] as number | undefined;
   const fv = stored[STORAGE_KEYS.fieldValues] as Record<string, string> | undefined;
-  if (loadedAt && Date.now() - loadedAt > 30 * 60 * 1000) {
-    await chrome.storage.local.remove([
-      STORAGE_KEYS.fieldValues,
-      STORAGE_KEYS.uploadPages,
-      STORAGE_KEYS.caseId,
-      STORAGE_KEYS.formType,
-      STORAGE_KEYS.loadedAt,
-    ]);
-  } else if (fv && Object.keys(fv).length > 0) {
+  if (fv && Object.keys(fv).length > 0) {
     const ft = (stored[STORAGE_KEYS.formType] as string) || "";
     setStatus(`${Object.keys(fv).length} ${ft} fields ready`.replace("  ", " "));
   }
